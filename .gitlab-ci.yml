@@ -1,13 +1,5 @@
 image: docker/compose:1.29.2
 
-services:
-  - docker:dind
-
-variables:
-  DOCKER_HOST: tcp://docker:2375/
-  DOCKER_TLS_CERTDIR: ""
-  PYTHONUNBUFFERED: "1"
-
 stages:
   - build
   - test
@@ -61,5 +53,4 @@ deploy:
     # - scp -r ./ user@yourserver:/path/to/app/
     # - ssh user@yourserver "cd /path/to/app && docker-compose up -d"
     - echo "✅ 模拟部署成功"
-  only:
-    - main
+
