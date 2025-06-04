@@ -2,6 +2,7 @@ import datetime
 import re
 from typing import Dict
 import os
+import uuid
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, VectorParams, Distance
 from sentence_transformers import SentenceTransformer
@@ -122,7 +123,7 @@ for directory in dir_paths:
             vector = model.encode(case['fact'])
 
             point = PointStruct(
-                id=point_id,
+                id=str(uuid.uuid4()),
                 vector=vector.tolist(),
                 payload=case['payload']
             )

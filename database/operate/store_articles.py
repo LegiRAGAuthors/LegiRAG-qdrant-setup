@@ -1,4 +1,5 @@
 import datetime
+import uuid
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, VectorParams, Distance
 from sentence_transformers import SentenceTransformer
@@ -54,7 +55,7 @@ for filename in os.listdir(directory):
             vector = model.encode(block).tolist()
             points.append(
                 PointStruct(
-                    id=point_id,
+                    id=str(uuid.uuid4()),
                     vector=vector,
                     payload={
                         "source_file": filename,
