@@ -1,0 +1,41 @@
+image: docker/compose:1.29.2
+
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "Build 阶段跳过（无构建任务）"
+
+test:
+  stage: test
+  script:
+    - echo "🐳 启动 Qdrant + 后端服务容器"
+    - docker-compose -f docker-compose.yml up -d
+    - echo "⏳ 等待 Qdrant 服务就绪"
+    - |
+      for i in {1..10}; do
+        if curl -s http://localhost:6334/collections; then
+          echo "Qdrant 就绪"
+          break
+        fi
+        echo "⌛️ 等待中..."
+        sleep 3
+      done
+    - echo "📥 在 backend 容器中执行插入脚本"
+    - docker-compose exec -T backend python database/operate/store_articles.py
+    - echo "🔍 在 backend 容器中执行测试脚本"
+    - docker-compose exec -T backend python database/operate/test_qdrant_insert.py
+  after_script:
+    - echo "🧹 停止并清理容器"
+    - docker-compose -f docker-compose.yml down
+
+deploy:
+  stage: deploy
+  script:
+    - echo "🚀 模拟部署阶段完成"
+  only:
+    - main
