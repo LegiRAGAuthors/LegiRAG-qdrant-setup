@@ -21,8 +21,6 @@ build:
     - echo "✅ Python 版本:"
     - python3 --version
     - pip3 --version
-    - echo "📦 安装依赖 requirements.txt"
-    - pip3 install -r database/operate/requirements.txt
     - echo "✅ 构建阶段完成，依赖已就绪"
   artifacts:
     paths:
@@ -35,7 +33,6 @@ test:
   script:
     - echo "🧪 测试阶段：安装 Python 和依赖"
     - apk add --no-cache python3 py3-pip curl
-    - pip3 install -r database/operate/requirements.txt
     - echo "🐳 启动 Qdrant 服务"
     - docker-compose -f docker-compose.yml up -d
     - echo "⏳ 等待 Qdrant 启动..."
