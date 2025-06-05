@@ -19,9 +19,9 @@ collection_name = "law_articles"
 collections = qdrant.get_collections().collections
 collection_names = [c.name for c in collections]
 
-if collection_name in collection_names:
-    print(f"Deleting existing collection: {collection_name}")
-    qdrant.delete_collection(collection_name=collection_name)
+# if collection_name in collection_names:
+#     print(f"Deleting existing collection: {collection_name}")
+#     qdrant.delete_collection(collection_name=collection_name)
 
 # 创建集合，向量维度为 768
 qdrant.recreate_collection(
