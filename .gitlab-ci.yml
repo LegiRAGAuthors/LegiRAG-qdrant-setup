@@ -13,23 +13,23 @@ build:
 test:
   stage: test
   before_script:
-    - apk add --no-cache curl  # ✅ 安装 curl
+    - apk add --no-cache curl  #  安装 curl
   script:
     - echo "🐳 启动 Qdrant + 后端服务容器"
     - docker-compose -f docker-compose.yml up -d
-    - echo "⏳ 等待 Qdrant 服务就绪"
+    - echo "等待 Qdrant 服务就绪"
     - |
       for i in {1..10}; do
         if curl -s http://localhost:6334/collections; then
           echo "Qdrant 就绪"
           break
         fi
-        echo "⌛️ 等待中..."
+        echo "等待中..."
         sleep 3
       done
 
   after_script:
-    - echo "🧹 停止并清理容器"
+    - echo "停止并清理容器"
     - docker-compose -f docker-compose.yml down
 
 deploy:
@@ -37,4 +37,4 @@ deploy:
   script:
     - echo "正在部署服务（以 daemon 模式运行）"
     - docker-compose -f docker-compose.yml up -d
-    - echo "✅ 服务已启动，可通过浏览器访问或调用接口"
+    - echo "服务已启动，可通过浏览器访问或调用接口"
