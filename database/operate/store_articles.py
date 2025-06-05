@@ -33,7 +33,7 @@ qdrant.recreate_collection(
 model = SentenceTransformer("shibing624/text2vec-base-chinese")
 
 # 指定 Markdown 文件夹路径
-directory = '../data/legal_articles'
+directory = './data/legal_articles'
 point_id = 0
 
 # 用空行分割文本段落
