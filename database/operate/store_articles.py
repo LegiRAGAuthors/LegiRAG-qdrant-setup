@@ -24,7 +24,7 @@ if collection_name in collection_names:
     qdrant.delete_collection(collection_name=collection_name)
 
 # 创建集合，向量维度为 768
-qdrant.create_collection(
+qdrant.recreate_collection(
     collection_name=collection_name,
     vectors_config=VectorParams(size=768, distance=Distance.COSINE),
 )
