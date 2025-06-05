@@ -1,2 +1,5 @@
-qdrant_client
-sentence_transformers
+zhipuai
+sentence-transformers==4.1.0
+qdrant-client==1.14.2
+python-docx
+chardet
