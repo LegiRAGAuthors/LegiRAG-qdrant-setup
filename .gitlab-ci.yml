@@ -36,5 +36,5 @@ test:
 deploy:
   stage: deploy
   script:
-    - echo "🚀 模拟部署阶段完成"
+    - echo "部署阶段"
 
