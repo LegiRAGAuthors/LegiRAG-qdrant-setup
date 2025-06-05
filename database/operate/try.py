@@ -5,7 +5,7 @@ from qdrant_client.models import PointStruct, VectorParams, Distance
 from qdrant_client import QdrantClient
 collection_name="test_articles"
 qdrant = QdrantClient(
-    url="http://localhost:6333",   # 只用 http url，不用 host/port 组合
+    url="http://localhost:6334",   # 只用 http url，不用 host/port 组合
     prefer_grpc=False,
     check_compatibility=False
 )
